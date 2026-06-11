@@ -1,0 +1,9 @@
+HTResult_H
+HTResult_A
+HTHome
+AwayTarget
+OddAway
+HomeTarget
+HTAway
+OddHome
+HomeTeamDominance

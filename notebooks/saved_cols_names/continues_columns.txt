@@ -1,0 +1,7 @@
+HTHome
+AwayTarget
+OddAway
+HomeTarget
+HTAway
+OddHome
+HomeTeamDominance
