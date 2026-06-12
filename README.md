@@ -1,23 +1,24 @@
 # Match Result Fairness Analyzer:
 
 ## 💡 The Project Philosophy: Why 65% Accuracy is a Success
-What does this project actually do? Instead of trying to predict the future, this model acts as an objective post-match judge. It looks at the underlying statistics of a game (shots, half-time result, etc.) and calculates how the match should have ended based on pure performance. It then compares its "fair" decision to the real-world outcome.
+What does this project actually do? Instead of trying to predict the future, these models act as objective post-match judges. They look at the underlying statistics of a game (shots, half-time result, etc.) and calculate how the match should have ended based on pure performance. Then, they compare its **"fair"** decision to the real-world outcome.
 
-The model hits a mathematical ceiling at around 65% accuracy. This doesn't mean the model is weak; it mathematically proves that in football, the team that statistically dominates the pitch only wins about 65% of the time. The remaining ~35% of matches are anomalies caused by high-variance events like lucky deflections, red cards, or referee errors.
+Models hit a mathematical ceiling at around 65% accuracy. This doesn't mean they are weak; it mathematically proves that in football, the team that statistically dominates the pitch only wins about 65% of the time. The remaining ~35% of matches are anomalies caused by high-variance events like lucky deflections, red cards, or referee errors.
 
+## Project Overview
 An end-to-end, object-oriented machine learning framework designed to analyze whether football match results align with post-match performance metrics. 
 
-Rather than predicting future events, this pipeline acts as an objective evaluation engine. It utilizes underlying post-game statistics (e.g., shots, shots on target, possession) to determine the "mathematically fair" outcome of a match. By comparing the model's expected outcome to the real-world result, we can identify behavioral anomalies where a match deviated from statistical dominance (e.g., due to lucky goals, referee errors, or red cards).
+Rather than predicting future events, this pipeline acts as an objective evaluation engine. It utilizes underlying post-game statistics (e.g., shots, shots on target, corner kicks) to determine the "mathematically fair" outcome of a match. By comparing models' expected outcome to the real-world result, we can identify behavioral anomalies where a match deviated from statistical dominance (e.g., due to lucky goals, referee errors, or red cards).
 
 ## 🛡️ Strict Data Leakage Prevention (Zero Goal Awareness)
 
-**The most critical engineering constraint of this project is that the model is entirely blind to the actual goals scored.**
+**The most critical engineering constraint of this project is that models are entirely blind to the actual goals scored.**
 
-During the preprocessing phase, all direct goal metrics (such as `FTHome` and `FTAway`) are strictly dropped from the feature space. If the model had access to the number of goals scored, it would suffer from massive target leakage (simply learning that `Goals > 0` equals a win). By removing these, the model is forced to learn the *value* of underlying pitch dominance and build its predictions purely on tactical performance.
+During the preprocessing phase, all direct goal metrics (such as `FTHome` and `FTAway`) are strictly dropped from the feature space. If models had access to the number of goals scored, they would suffer from massive target leakage (simply learning that `Home Team Goals > Away Team Goals` equals a win of home team or vice versa). By removing these, models are forced to learn the *value* of underlying pitch dominance and build predictions purely on tactical performance.
 
 ## 🌟 Key Engineering Highlights
 
-* **Post-Match Retrodiction Paradigm:** Designed to quantify performance-to-result alignment rather than forecasting volatile future outcomes.
+* **Post-Match Result Fairness:** Designed to quantify performance-to-result alignment rather than forecasting volatile future outcomes.
 * **Bifurcated Architecture:** Completely separated pipelines for tree-based algorithms and deep neural networks to optimize preprocessing per model requirement.
 * **Advanced Numerical Imputation:** Utilized MICE (Multivariate Imputation by Chained Equations) via `IterativeImputer` with a `BayesianRidge` estimator rather than naive mean/median fills.
 * **Robust Regularization Engine:** Implemented strategic hyperparameter constraints (`min_samples_leaf`, `max_depth`, `max_features`) combined with `StratifiedKFold` cross-validation to successfully stabilize variance and prevent the "depth trap" in Decision Trees.
@@ -38,11 +39,13 @@ Through disciplined hyperparameter tuning via Grid Search, the Random Forest mod
 
 *The minimal ~7% variance gap between Train and Test distributions proves high generalization capability and mathematical protection against overfitting.*
 
+Neural Network model achieved very similar results, however its prolonged training leads to overfitting, the phenomenon, which is unwanted. **The solution for this is an early stopping condition which is not implemented in this project!**
+
 ---
 
 ## 📂 Project Structure
 
-The project drops standard, unorganized Jupyter Notebook files in favor of professional, clean Python script encapsulation:
+The project includes both *Jupyter Noteboook* files and clean Python files as well:
 
 ```text
 ├── notebooks/
